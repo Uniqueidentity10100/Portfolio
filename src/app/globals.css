@@ -1,0 +1,495 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=IM+Fell+English:ital@0;1&family=Special+Elite&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   RDR2 DESIGN SYSTEM — ROOT VARIABLES
+   ============================================================ */
+:root {
+  --rdr-black:     #0A0704;
+  --rdr-dark:      #120E08;
+  --rdr-leather:   #2C1A0E;
+  --rdr-brown:     #4A2C0A;
+  --rdr-amber:     #8B5E1A;
+  --rdr-gold:      #C8922A;
+  --rdr-pale:      #D4A853;
+  --rdr-cream:     #E8C88A;
+  --rdr-orange:    #C85A1A;
+  --rdr-rust:      #8B2500;
+  --rdr-fire:      #FF6B2B;
+  --rdr-paper:     #C4A46B;
+  --rdr-parchment: #DDB97A;
+  --rdr-sepia:     #8B6914;
+  --rdr-bone:      #F2E0C0;
+  --rdr-blood:     #5C0A0A;
+  --campfire-glow: rgba(200, 90, 26, 0.35);
+}
+
+/* ============================================================
+   BASE RESET
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--rdr-black);
+  color: var(--rdr-cream);
+  font-family: 'Libre Baskerville', Georgia, serif;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--rdr-black); }
+::-webkit-scrollbar-thumb { background: var(--rdr-amber); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--rdr-gold); }
+
+/* ============================================================
+   TYPOGRAPHY SYSTEM
+   ============================================================ */
+.font-display    { font-family: 'Cinzel Decorative', serif; }
+.font-western    { font-family: 'Playfair Display', Georgia, serif; }
+.font-serif      { font-family: 'IM Fell English', Georgia, serif; }
+.font-typewriter { font-family: 'Special Elite', 'Courier New', monospace; }
+.font-body       { font-family: 'Libre Baskerville', Georgia, serif; }
+
+/* ============================================================
+   NOISE / GRAIN OVERLAY
+   ============================================================ */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+}
+
+/* ============================================================
+   VIGNETTE EFFECT
+   ============================================================ */
+.vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 998;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 40%,
+    rgba(10, 7, 4, 0.7) 100%
+  );
+}
+
+/* ============================================================
+   PAPER / PARCHMENT TEXTURE
+   ============================================================ */
+.paper-texture {
+  position: relative;
+  background-color: var(--rdr-parchment);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 28px,
+      rgba(139, 105, 20, 0.08) 28px,
+      rgba(139, 105, 20, 0.08) 29px
+    );
+}
+
+.paper-texture::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04' numOctaves='5' result='noise'/%3E%3CfeColorMatrix in='noise' type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23paper)' opacity='0.08'/%3E%3C/svg%3E");
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* ============================================================
+   LEATHER TEXTURE
+   ============================================================ */
+.leather-texture {
+  background-color: var(--rdr-leather);
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.08) 2px,
+      rgba(0, 0, 0, 0.08) 4px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 2px,
+      rgba(255, 255, 255, 0.02) 2px,
+      rgba(255, 255, 255, 0.02) 4px
+    );
+}
+
+/* ============================================================
+   GOLD DECORATIVE LINES
+   ============================================================ */
+.gold-rule {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--rdr-gold), var(--rdr-pale), var(--rdr-gold), transparent);
+  margin: 1.5rem 0;
+}
+
+.double-rule {
+  position: relative;
+  height: 5px;
+  background: transparent;
+}
+.double-rule::before,
+.double-rule::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--rdr-amber), transparent);
+}
+.double-rule::before { top: 0; }
+.double-rule::after  { bottom: 0; }
+
+/* ============================================================
+   STAMP EFFECT
+   ============================================================ */
+.stamp {
+  display: inline-block;
+  border: 3px solid currentColor;
+  border-radius: 4px;
+  padding: 4px 12px;
+  transform: rotate(-3deg);
+  font-family: 'Special Elite', monospace;
+  font-weight: bold;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  position: relative;
+}
+.stamp::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  opacity: 0.06;
+}
+
+.stamp-red {
+  color: var(--rdr-rust);
+  transform: rotate(-4deg);
+}
+.stamp-gold {
+  color: var(--rdr-gold);
+  transform: rotate(2deg);
+}
+
+/* ============================================================
+   BOUNTY POSTER CARD
+   ============================================================ */
+.bounty-poster {
+  background-color: #c4a46b;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.02' numOctaves='8' result='noise'/%3E%3CfeColorMatrix in='noise' type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23p)' opacity='0.12'/%3E%3C/svg%3E");
+  color: #1a0e00;
+  border: 2px solid #8B6914;
+  box-shadow:
+    0 0 0 6px #4A2C0A,
+    0 0 0 8px #8B6914,
+    0 20px 60px rgba(0,0,0,0.8),
+    inset 0 0 40px rgba(139, 105, 20, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+.bounty-poster::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, transparent 50%, rgba(0,0,0,0.1) 100%);
+  pointer-events: none;
+}
+
+/* ============================================================
+   CASE FILE CARD
+   ============================================================ */
+.case-file {
+  background-color: #d4c08a;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 20px,
+    rgba(100, 70, 20, 0.1) 20px,
+    rgba(100, 70, 20, 0.1) 21px
+  );
+  color: #1a0e00;
+  border-left: 8px solid var(--rdr-rust);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.7), inset 0 0 30px rgba(139, 105, 20, 0.1);
+}
+
+/* ============================================================
+   NEWSPAPER CARD
+   ============================================================ */
+.newspaper-card {
+  background-color: #d4b87a;
+  color: #1a0e00;
+  border: 1px solid #8B6914;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.7);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 22px,
+      rgba(100, 70, 20, 0.12) 22px,
+      rgba(100, 70, 20, 0.12) 23px
+    );
+}
+
+/* ============================================================
+   CAMPFIRE GLOW EFFECT
+   ============================================================ */
+.campfire-glow {
+  box-shadow:
+    0 0 30px var(--campfire-glow),
+    0 0 60px rgba(200, 90, 26, 0.2),
+    0 0 100px rgba(200, 90, 26, 0.1);
+}
+
+.campfire-text {
+  color: var(--rdr-fire);
+  text-shadow:
+    0 0 10px rgba(255, 107, 43, 0.8),
+    0 0 20px rgba(255, 107, 43, 0.4),
+    0 0 40px rgba(255, 107, 43, 0.2);
+  animation: flicker 3s ease-in-out infinite;
+}
+
+/* ============================================================
+   DUST PARTICLES
+   ============================================================ */
+.dust-particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: var(--rdr-amber);
+  border-radius: 50%;
+  opacity: 0;
+  animation: dust 8s linear infinite;
+}
+
+/* ============================================================
+   EMBER PARTICLE
+   ============================================================ */
+.ember {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--rdr-fire);
+  box-shadow: 0 0 6px var(--rdr-fire);
+  animation: ember 3s ease-in-out infinite;
+}
+
+/* ============================================================
+   CURSOR
+   ============================================================ */
+.cursor-crosshair { cursor: crosshair; }
+
+/* ============================================================
+   SECTION TRANSITIONS
+   ============================================================ */
+.section-fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.section-fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================================
+   WANTED POSTER CONTACT
+   ============================================================ */
+.wanted-poster {
+  background: radial-gradient(ellipse at top, #d4a853 0%, #b8903a 40%, #8B6914 100%);
+  border: 4px solid #8B6914;
+  box-shadow:
+    0 0 0 2px #C8922A,
+    0 0 0 10px #4A2C0A,
+    0 0 0 12px #8B6914,
+    0 30px 80px rgba(0,0,0,0.9);
+}
+
+/* ============================================================
+   HEALTH BAR (Skills)
+   ============================================================ */
+.ammo-bar {
+  height: 6px;
+  background: rgba(0,0,0,0.4);
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid rgba(139, 105, 20, 0.3);
+}
+.ammo-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--rdr-amber), var(--rdr-gold), var(--rdr-fire));
+  border-radius: 3px;
+  transition: width 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: 0 0 8px rgba(200, 146, 42, 0.6);
+}
+
+/* ============================================================
+   LOADING SCREEN
+   ============================================================ */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--rdr-black);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+.loading-bar-track {
+  width: 300px;
+  height: 3px;
+  background: rgba(200, 146, 42, 0.2);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 2rem;
+}
+.loading-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--rdr-amber), var(--rdr-gold));
+  transition: width 0.1s linear;
+  box-shadow: 0 0 10px var(--rdr-gold);
+}
+
+/* ============================================================
+   CINEMATIC BARS
+   ============================================================ */
+.cinematic-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: var(--rdr-black);
+  z-index: 100;
+}
+.cinematic-bar-top { top: 0; }
+.cinematic-bar-bottom { bottom: 0; }
+
+/* ============================================================
+   NAV
+   ============================================================ */
+.rdr-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 500;
+  background: linear-gradient(180deg, rgba(10,7,4,0.95) 0%, transparent 100%);
+  padding: 1.5rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ============================================================
+   FIRE ANIMATION
+   ============================================================ */
+@keyframes flicker {
+  0%, 100% { opacity: 1; filter: brightness(1); }
+  33%       { opacity: 0.88; filter: brightness(0.92); }
+  66%       { opacity: 0.95; filter: brightness(1.05); }
+}
+
+@keyframes ember {
+  0%   { transform: translateY(0) translateX(0) scale(1); opacity: 1; }
+  50%  { transform: translateY(-50px) translateX(5px) scale(0.7); opacity: 0.8; }
+  100% { transform: translateY(-100px) translateX(-5px) scale(0); opacity: 0; }
+}
+
+@keyframes dust {
+  0%   { transform: translateX(-5vw) translateY(0) rotate(0deg); opacity: 0; }
+  5%   { opacity: 0.6; }
+  95%  { opacity: 0.6; }
+  100% { transform: translateX(110vw) translateY(-30px) rotate(720deg); opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-60px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes zoomIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes revealText {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0% 0 0); }
+}
+
+@keyframes stampDrop {
+  0%   { transform: rotate(-4deg) scale(2); opacity: 0; }
+  60%  { transform: rotate(-4deg) scale(0.95); opacity: 0.9; }
+  100% { transform: rotate(-4deg) scale(1); opacity: 0.85; }
+}
+
+@keyframes smokeRise {
+  0%   { transform: translateY(0) scaleX(1); opacity: 0.6; }
+  50%  { transform: translateY(-30px) scaleX(1.5); opacity: 0.3; }
+  100% { transform: translateY(-60px) scaleX(2); opacity: 0; }
+}
+
+/* ============================================================
+   UTILITY CLASSES
+   ============================================================ */
+.text-shadow-gold {
+  text-shadow: 0 0 20px rgba(200, 146, 42, 0.6), 0 2px 4px rgba(0,0,0,0.8);
+}
+.text-shadow-fire {
+  text-shadow: 0 0 15px rgba(255, 107, 43, 0.8), 0 0 30px rgba(255, 107, 43, 0.4);
+}
+.border-gold-gradient {
+  border-image: linear-gradient(90deg, transparent, var(--rdr-gold), transparent) 1;
+}
+
+/* ============================================================
+   STAR FIELD CANVAS
+   ============================================================ */
+#star-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
